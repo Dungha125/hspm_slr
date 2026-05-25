@@ -1,0 +1,25 @@
+# WLASL-style layout (MediaPipe Holistic 143 joints)
+_base_: default.yaml
+
+project_name: hspm_slr_wlasl
+
+data:
+  dataset: wlasl
+  skeleton_root: data/wlasl/skeletons
+  csv_path: data/wlasl/train.csv
+  num_frames: 64
+
+joints:
+  total: 143
+  left_hand: [0, 21]
+  right_hand: [21, 42]
+  face: [42, 110]
+  body: [110, 143]
+
+model:
+  mamba_layers: 4
+  d_branch: 128
+
+train:
+  batch_size: 12
+  epochs: 100

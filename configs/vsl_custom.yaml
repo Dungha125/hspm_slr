@@ -1,0 +1,31 @@
+# Example config for VSL corpus (adjust paths)
+_base_: default.yaml
+
+project_name: hspm_slr_vsl
+
+data:
+  dataset: custom
+  csv_path: ../Dataset/Text/label.csv
+  skeleton_root: data/skeletons
+  video_col: video
+  label_col: label
+  num_frames: 64
+  num_workers: 2
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+joints:
+  total: 67
+  left_hand: [0, 21]
+  right_hand: [21, 42]
+  face: [42, 57]
+  body: [57, 67]
+
+train:
+  batch_size: 8
+  grad_accum: 4
+  epochs: 50
+
+logging:
+  use_wandb: false
+  checkpoint_dir: checkpoints/vsl

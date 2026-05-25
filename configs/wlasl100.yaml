@@ -1,0 +1,121 @@
+# WLASL100 — tuned for small vocabulary + limited skeleton coverage
+
+_base_: wlasl.yaml
+
+
+
+project_name: hspm_slr_wlasl100
+
+
+
+data:
+
+  dataset: wlasl
+
+  split_mode: official
+
+  csv_path: ../Dataset/wlasl/wlasl100_train.csv
+
+  test_csv_path: ../Dataset/wlasl/wlasl100_test.csv
+
+  skeleton_root: data/wlasl/skeletons
+
+  val_ratio: 0.15
+
+  test_ratio: 0.0
+
+  balanced_sampling: true
+
+  num_workers: 2
+
+
+
+train:
+
+  batch_size: 16
+
+  grad_accum: 2
+
+  epochs: 120
+
+  lr: 2.0e-4
+
+  weight_decay: 0.01
+
+  warmup_epochs: 8
+
+  differential_lr: true
+
+  backbone_lr_scale: 0.15
+
+  early_stop_patience: 20
+
+  ema_decay: 0.9995
+
+
+
+pretrain:
+
+  epochs: 50
+
+  temperature: 0.1
+
+  supervised_contrastive: true
+
+  supervised_weight: 0.6
+
+  classifier_weight: 0.4
+
+  update_proto: true
+
+
+
+finetune:
+
+  label_smoothing: 0.1
+
+  contrastive_weight: 0.25
+
+  temperature: 0.1
+
+
+
+long_tail:
+
+  loss: logit_adjust
+
+  proto_weight: 0.4
+
+  proto_momentum: 0.95
+
+
+
+augment:
+
+  gaussian_noise: 0.015
+
+  joint_mask: 0.08
+
+  rotation_deg: 12
+
+
+
+model:
+
+  dropout: 0.15
+
+  branch_layers: 3
+
+
+
+eval:
+
+  topk: [1, 5, 10]
+
+
+
+logging:
+
+  checkpoint_dir: checkpoints/wlasl100
+
+

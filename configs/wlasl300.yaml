@@ -1,0 +1,7 @@
+_base_: wlasl.yaml
+
+project_name: hspm_slr_wlasl300
+
+data:
+  csv_path: ../Dataset/wlasl/wlasl300_all.csv
+  skeleton_root: data/wlasl/skeletons

@@ -1,0 +1,88 @@
+# Default ISLR config — skeleton [T, J, C]
+project_name: hspm_slr
+
+data:
+  dataset: custom
+  skeleton_root: data/skeletons
+  csv_path: ../Dataset/Text/label.csv
+  video_col: video
+  label_col: label
+  num_frames: 64
+  num_workers: 4
+  val_ratio: 0.1
+  test_ratio: 0.1
+  seed: 42
+
+joints:
+  total: 67
+  coord_dim: 3
+  # index ranges [start, end) for hierarchical partition
+  left_hand: [0, 21]
+  right_hand: [21, 42]
+  face: [42, 57]
+  body: [57, 67]
+
+model:
+  encoder_type: transformer  # transformer | gcn
+  d_branch: 128
+  d_fused: 256
+  embed_dim: 512
+  proj_dim: 256
+  mamba_layers: 4
+  d_state: 16
+  mamba_expand: 2
+  branch_layers: 2
+  nhead: 4
+  dropout: 0.1
+  use_motion_pva: true
+  gcn_hidden: 128
+
+train:
+  batch_size: 16
+  grad_accum: 2
+  epochs: 80
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 5
+  grad_clip: 1.0
+  amp: true
+  ema_decay: 0.999
+  early_stop_patience: 15
+  seed: 42
+
+pretrain:
+  enabled: true
+  epochs: 40
+  temperature: 0.07
+  contrastive_weight: 1.0
+  supervised_contrastive: true
+  self_supervised: false
+  mask_ratio: 0.15
+
+augment:
+  temporal_crop: true
+  temporal_jitter: true
+  gaussian_noise: 0.01
+  joint_mask: 0.1
+  spatial_scale: [0.9, 1.1]
+  rotation_deg: 15
+  motion_blur: true
+
+long_tail:
+  enabled: true
+  loss: class_balanced  # ce | focal | class_balanced | logit_adjust
+  focal_gamma: 2.0
+  cb_beta: 0.9999
+  use_prototype_memory: true
+  proto_momentum: 0.9
+  proto_weight: 0.3
+
+logging:
+  use_wandb: false
+  wandb_project: hspm-slr
+  log_dir: logs
+  checkpoint_dir: checkpoints
+  save_every: 5
+
+eval:
+  topk: [1, 5]
